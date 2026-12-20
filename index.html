@@ -648,6 +648,16 @@ apply();
  fix();setInterval(fix,2000);})();
 
 renderA();route();
+(function(){
+  const btn = document.createElement('button');
+  btn.textContent = 'نسخ الرابط';
+  btn.style.cssText = 'position:fixed;left:12px;bottom:14px;z-index:99;padding:6px 10px;border-radius:8px;border:1px solid #22b573;background:#132520;color:#f1f7f5;';
+  btn.onclick = () => {
+    if (navigator.clipboard) navigator.clipboard.writeText(location.href).catch(()=>{});
+    alert('تم نسخ الرابط');
+  };
+  document.body.appendChild(btn);
+})();
 </script>
 </body>
 </html>
